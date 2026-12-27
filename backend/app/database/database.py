@@ -7,7 +7,7 @@ load_dotenv()
 
 MONGO_URI = os.getenv(
     "MONGO_URI",
-    "mongodb://localhost:27017"
+    "mongodb+srv://hackathon8291_db_user:<db_password>@cluster0.ybgeeq5.mongodb.net/"
 )
 
 DATABASE_NAME = os.getenv(

@@ -1,4 +1,5 @@
-﻿from contextlib import asynccontextmanager
+
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -43,7 +44,7 @@ app = FastAPI(
 
 
 # ==========================================
-# CORS
+# CORS CONFIGURATION
 # ==========================================
 
 app.add_middleware(
@@ -53,8 +54,11 @@ app.add_middleware(
         "http://localhost:5173",
         "http://127.0.0.1:5173",
 
-        # Production frontend - Vercel
+        # Previous Vercel frontend
         "https://guard-ai-mauve.vercel.app",
+
+        # Railway production frontend
+        "https://lovely-vibrancy-production-be6ee5f0.up.railway.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -63,7 +67,7 @@ app.add_middleware(
 
 
 # ==========================================
-# Routes
+# ROUTES
 # ==========================================
 
 app.include_router(auth.router)
@@ -76,7 +80,7 @@ app.include_router(monitoring.router)
 
 
 # ==========================================
-# Root
+# ROOT ENDPOINT
 # ==========================================
 
 @app.get("/")
@@ -90,7 +94,7 @@ async def root():
 
 
 # ==========================================
-# Health
+# HEALTH CHECK
 # ==========================================
 
 @app.get("/health")

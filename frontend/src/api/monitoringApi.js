@@ -3,7 +3,7 @@
 // ==========================================
 
 const API_BASE_URL =
-  "https://guardai-production.up.railway.app";
+  "https://guardai-production-39923c75.up.railway.app";
 
 // ==========================================
 // COMMON REQUEST HELPER

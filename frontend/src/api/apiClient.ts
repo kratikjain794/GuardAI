@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://guardai-production.up.railway.app";
+const API_BASE_URL = "https://guardai-production-39923c75.up.railway.app";
 
 async function apiRequest(
   endpoint: string,
